@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel Aura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7F1;--card:#fff;--ink:#2B2420;--soft:#7A6E64;--line:#EADFD0;--gold:#A9834B;--ok:#1FAF5A;--red:#B3412F;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.logo b{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:.18em;color:var(--gold)}
+.logo span{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:400;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.ouro{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.perigo{color:var(--red);border-color:#e9c9c2}
+.btn:disabled{opacity:.5}
+label{display:block;font-size:13px;color:var(--soft);margin:14px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;font-size:15px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:16px}
+.caixa-login{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px;text-align:center}
+.caixa-login h1{font-family:var(--serif);font-weight:500;font-size:26px;margin:14px 0 4px}
+.caixa-login p{color:var(--soft);font-size:14px}
+.caixa-login form{text-align:left;margin-top:10px}
+.caixa-login .btn{width:100%;margin-top:18px}
+.link{color:var(--gold);font-size:14px;text-decoration:underline;margin-top:14px;display:inline-block}
+.msg{font-size:14px;margin-top:12px;min-height:20px}
+.msg.erro{color:var(--red)} .msg.ok{color:var(--ok)}
+/* app */
+header{position:sticky;top:0;z-index:10;background:rgba(251,247,241,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;height:62px;gap:10px}
+.top .acoes{display:flex;gap:6px}
+.top .btn{padding:8px 12px;font-size:13px}
+.barra{display:flex;gap:8px;padding:14px 0;flex-wrap:wrap}
+.barra input{flex:1 1 200px}
+.barra select{flex:0 0 auto;width:auto}
+.resumo{font-size:13px;color:var(--soft);padding-bottom:8px}
+.lista{display:grid;gap:10px;padding-bottom:110px}
+.peca{min-width:0;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.peca img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:#f4efe7}
+.peca .txt{flex:1;min-width:0}
+.peca b{font-family:var(--serif);font-weight:600;font-size:18px;display:block;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.peca small{color:var(--soft);font-size:12.5px}
+.st{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-left:4px;vertical-align:1px}
+.st.ativo{background:#e5f5ea;color:#16753d} .st.esgotado{background:#f3e7d6;color:#8a5a1c} .st.oculto{background:#eee;color:#666}
+.peca>.btn{padding:8px 12px;font-size:13px;flex:none}
+.peca .mv{display:flex;flex-direction:column;gap:2px}
+.peca .mv button{width:30px;height:26px;border-radius:8px;border:1px solid var(--line);font-size:12px}
+.salvar-barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:#fff;padding:12px 16px;display:none;align-items:center;justify-content:center;gap:12px;font-size:14px}
+.salvar-barra.on{display:flex}
+.salvar-barra .btn{background:var(--gold);border:0;color:#fff}
+/* editor */
+.fundo{position:fixed;inset:0;z-index:30;background:rgba(30,22,16,.55);display:none;align-items:flex-end;justify-content:center}
+.fundo.on{display:flex}
+@media(min-width:720px){.fundo{align-items:center;padding:20px}}
+.editor{background:var(--card);width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px 24px}
+@media(min-width:720px){.editor{border-radius:20px}}
+.editor h2{font-family:var(--serif);font-weight:600;font-size:26px}
+.fotos{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ft{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.ft img{width:100%;height:100%;object-fit:cover}
+.ft .x{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:24px}
+.ft .esq{position:absolute;bottom:3px;left:3px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.9);font-size:12px;line-height:24px}
+.ft .capa{position:absolute;bottom:3px;right:3px;font-size:9px;background:var(--gold);color:#fff;padding:1px 5px;border-radius:6px}
+.add-foto{width:84px;height:84px;border-radius:12px;border:1.5px dashed var(--gold);color:var(--gold);display:grid;place-items:center;font-size:12px;text-align:center;line-height:1.2}
+.dica{font-size:12.5px;color:var(--soft);margin-top:6px}
+.editor .fim{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.editor .fim .pri{flex:1}
+.aviso{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:50;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;display:none}
+.aviso.on{display:block}
+.vazio{color:var(--soft);text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="caixa-login">
+    <div class="logo"><b>AURA</b><span>Semijoias</span></div>
+    <h1>Painel do catálogo</h1>
+    <p>Entre para editar as suas peças.</p>
+    <form id="fLogin">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <button class="btn pri" type="submit">Entrar</button>
+    </form>
+    <button class="link" id="esqueci" type="button">Esqueci minha senha</button>
+    <div class="msg" id="msgLogin"></div>
+  </div>
+</section>
+
+<section id="app" hidden>
+  <header>
+    <div class="wrap top">
+      <div class="logo"><b>AURA</b><span>Painel</span></div>
+      <div class="acoes">
+        <a class="btn" href="./" target="_blank" rel="noopener">Ver catálogo ↗</a>
+        <button class="btn" id="bConta">Conta</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="barra">
+      <button class="btn ouro" id="bNova">+ Nova peça</button>
+      <input id="busca" type="search" placeholder="Buscar por nome ou código">
+      <select id="fStatus"><option value="">Todas</option><option value="ativo">Ativas</option><option value="esgotado">Esgotadas</option><option value="oculto">Ocultas</option></select>
+    </div>
+    <div class="resumo" id="resumo"></div>
+    <div class="lista" id="lista"></div>
+  </main>
+  <div class="salvar-barra" id="barraSalvar">Você tem mudanças não publicadas. <button class="btn" id="bPublicar">Publicar no catálogo</button></div>
+</section>
+
+<div class="fundo" id="fundoEditor">
+  <div class="editor" id="editor"></div>
+</div>
+<div class="fundo" id="fundoConta">
+  <div class="editor">
+    <h2>Conta</h2>
+    <p class="dica" id="contaEmail"></p>
+    <label for="novaSenha">Nova senha (mínimo 6 caracteres)</label>
+    <input id="novaSenha" type="password" autocomplete="new-password">
+    <label for="whats">WhatsApp que recebe os pedidos (com DDD)</label>
+    <input id="whats" inputmode="numeric" placeholder="37999924000">
+    <div class="fim">
+      <button class="btn pri" id="bSalvarConta">Salvar</button>
+      <button class="btn" id="bFecharConta">Fechar</button>
+      <button class="btn perigo" id="bSair">Sair</button>
+    </div>
+    <div class="msg" id="msgConta"></div>
+  </div>
+</div>
+<div class="aviso" id="aviso"></div>
+
+<script src="dados.js"></script>
+<script>
+const FB = { projeto: "aura-semijoias-9824f", chave: "AIzaSyCa9S_EdcP9C923DUEVUUDfIo2z0XXPyYY" };
+const BASE = `https://firestore.googleapis.com/v1/projects/${FB.projeto}/databases/(default)/documents/`;
+const ID = "https://identitytoolkit.googleapis.com/v1/accounts:";
+const $ = s => document.querySelector(s);
+const brl = v => "R$ " + Number(v || 0).toFixed(2).replace(".", ",");
+const TIPOS = ["Colares", "Argolas", "Brincos", "Pulseiras", "Anéis", "Tornozeleiras"];
+const NOME_ST = { ativo: "Ativa", esgotado: "Esgotada", oculto: "Oculta" };
+let sessao = null, dados = { whatsapp: "5537999924000", pecas: [] }, sujo = false;
+const cacheFoto = {};
+
+function aviso(t) { const a = $("#aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("on"), 2600); }
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || "ERRO"); return j;
+}
+const traduz = m => ({ INVALID_LOGIN_CREDENTIALS: "E-mail ou senha incorretos.", INVALID_PASSWORD: "Senha incorreta.", EMAIL_NOT_FOUND: "E-mail não cadastrado.",
+  TOO_MANY_ATTEMPTS_TRY_LATER: "Muitas tentativas. Espere alguns minutos.", INVALID_EMAIL: "E-mail inválido.", MISSING_PASSWORD: "Digite a senha." }[m.split(" ")[0]] || "Não deu certo: " + m);
+
+async function token() {
+  if (sessao && Date.now() < sessao.expira - 60000) return sessao.idToken;
+  const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${FB.chave}`, { method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(sessao.refresh) });
+  const j = await r.json(); if (!r.ok) { sair(); throw new Error("sessão expirada"); }
+  sessao.idToken = j.id_token; sessao.refresh = j.refresh_token; sessao.expira = Date.now() + j.expires_in * 1000;
+  lsSet("aura-painel", JSON.stringify(sessao)); return sessao.idToken;
+}
+async function grava(caminho, campos) {
+  const fields = {}; for (const k in campos) fields[k] = { stringValue: campos[k] };
+  const r = await fetch(BASE + caminho, { method: "PATCH", headers: { "Content-Type": "application/json", Authorization: "Bearer " + await token() }, body: JSON.stringify({ fields }) });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error?.message || r.status); }
+}
+async function apaga(caminho) { await fetch(BASE + caminho, { method: "DELETE", headers: { Authorization: "Bearer " + await token() } }).catch(() => {}); }
+
+// ---------- login ----------
+$("#fLogin").onsubmit = async e => {
+  e.preventDefault(); const m = $("#msgLogin"); m.className = "msg"; m.textContent = "Entrando…";
+  try {
+    const j = await post(ID + "signInWithPassword?key=" + FB.chave, { email: $("#email").value.trim(), password: $("#senha").value, returnSecureToken: true });
+    sessao = { email: j.email, idToken: j.idToken, refresh: j.refreshToken, expira: Date.now() + j.expiresIn * 1000 };
+    lsSet("aura-painel", JSON.stringify(sessao)); m.textContent = ""; abrirApp();
+  } catch (err) { m.className = "msg erro"; m.textContent = traduz(err.message); }
+};
+$("#esqueci").onclick = async () => {
+  const m = $("#msgLogin"), email = $("#email").value.trim();
+  if (!email) { m.className = "msg erro"; m.textContent = "Digite seu e-mail acima e toque de novo em Esqueci minha senha."; return; }
+  try { await post(ID + "sendOobCode?key=" + FB.chave, { requestType: "PASSWORD_RESET", email }); m.className = "msg ok"; m.textContent = "Enviamos um link para " + email + ". Confira também a caixa de spam."; }
+  catch (err) { m.className = "msg erro"; m.textContent = traduz(err.message); }
+};
+function sair() { sessao = null; lsSet("aura-painel", null); $("#app").hidden = true; $("#login").hidden = false; $("#fundoConta").classList.remove("on"); }
+
+// ---------- dados ----------
+async function carregar() {
+  try {
+    const r = await fetch(BASE + "catalogo/pecas?key=" + FB.chave, { cache: "no-store" });
+    if (r.ok) { dados = JSON.parse((await r.json()).fields.json.stringValue); return; }
+  } catch (e) {}
+  dados = { whatsapp: "5537999924000", pecas: JSON.parse(JSON.stringify(window.PECAS_INICIAIS || [])) };
+  marcaSujo();
+}
+async function fotoSrc(f) {
+  if (!f || !f.startsWith("fs:")) return f;
+  if (cacheFoto[f]) return cacheFoto[f];
+  try { const r = await fetch(BASE + "fotos/" + f.slice(3) + "?key=" + FB.chave); cacheFoto[f] = (await r.json()).fields.data.stringValue; } catch (e) {}
+  return cacheFoto[f] || "";
+}
+const imgTag = f => f && f.startsWith("fs:") ? `<img data-f="${f}" alt="">` : `<img src="${f || ""}" alt="">`;
+async function preencheFotos(raiz) { for (const i of raiz.querySelectorAll("img[data-f]")) i.src = await fotoSrc(i.dataset.f); }
+
+function marcaSujo() { sujo = true; $("#barraSalvar").classList.add("on"); }
+async function publicar() {
+  const b = $("#bPublicar"); b.disabled = true; b.textContent = "Publicando…";
+  try { await grava("catalogo/pecas", { json: JSON.stringify(dados) }); sujo = false; $("#barraSalvar").classList.remove("on"); aviso("Publicado! O catálogo já está atualizado."); }
+  catch (e) { aviso("Não consegui publicar. Confira a internet e tente de novo."); }
+  b.disabled = false; b.textContent = "Publicar no catálogo";
+}
+$("#bPublicar").onclick = publicar;
+window.addEventListener("beforeunload", e => { if (sujo) { e.preventDefault(); e.returnValue = ""; } });
+
+// ---------- lista ----------
+function renderLista() {
+  const q = $("#busca").value.trim().toLowerCase(), st = $("#fStatus").value;
+  const vis = dados.pecas.map((p, i) => [p, i]).filter(([p]) => (!st || p.status === st) && (!q || (p.nome + " " + p.code).toLowerCase().includes(q)));
+  const c = s => dados.pecas.filter(p => p.status === s).length;
+  $("#resumo").textContent = `${dados.pecas.length} peças · ${c("ativo")} ativas · ${c("esgotado")} esgotadas · ${c("oculto")} ocultas`;
+  $("#lista").innerHTML = vis.length ? vis.map(([p, i]) => `
+    <div class="peca">
+      ${imgTag(p.fotos[0])}
+      <div class="txt" data-ed="${i}"><b>${p.nome}</b><small>${p.code} · ${brl(p.valor)} · ${p.metal}</small><span class="st ${p.status}">${NOME_ST[p.status]}</span></div>
+      <button class="btn" data-ed="${i}">Editar</button>
+      <div class="mv"><button data-up="${i}" aria-label="Subir">▲</button><button data-dn="${i}" aria-label="Descer">▼</button></div>
+    </div>`).join("") : '<p class="vazio">Nenhuma peça encontrada.</p>';
+  preencheFotos($("#lista"));
+}
+$("#busca").oninput = renderLista; $("#fStatus").onchange = renderLista;
+$("#lista").onclick = e => {
+  const ed = e.target.closest("[data-ed]"); if (ed) return editar(+ed.dataset.ed);
+  const up = e.target.closest("[data-up]"), dn = e.target.closest("[data-dn]");
+  const i = up ? +up.dataset.up : dn ? +dn.dataset.dn : null; if (i === null) return;
+  const j = up ? i - 1 : i + 1; if (j < 0 || j >= dados.pecas.length) return;
+  [dados.pecas[i], dados.pecas[j]] = [dados.pecas[j], dados.pecas[i]]; marcaSujo(); renderLista();
+};
+
+// ---------- editor ----------
+let atual = null, idx = null, novasFotos = [];
+function editar(i) {
+  idx = i; novasFotos = [];
+  atual = i === null ? { id: "", code: "", nome: "", valor: "", metal: "Ouro", tipo: "Brincos", desc: "", tam: "", fotos: [], status: "ativo" } : JSON.parse(JSON.stringify(dados.pecas[i]));
+  desenhaEditor(); $("#fundoEditor").classList.add("on");
+}
+function desenhaEditor() {
+  const p = atual;
+  $("#editor").innerHTML = `
+    <h2>${idx === null ? "Nova peça" : "Editar peça"}</h2>
+    <label>Nome</label><input id="eNome" value="${esc(p.nome)}" placeholder="Ex.: Colar Coração Rosa">
+    <div class="row">
+      <div><label>Código</label><input id="eCode" value="${esc(p.code)}" placeholder="Ex.: CM114/230"></div>
+      <div><label>Valor (R$)</label><input id="eValor" inputmode="decimal" value="${p.valor === "" ? "" : Number(p.valor).toFixed(2).replace(".", ",")}" placeholder="Ex.: 230,00"></div>
+    </div>
+    <div class="row">
+      <div><label>Banho</label><select id="eMetal"><option ${p.metal === "Ouro" ? "selected" : ""}>Ouro</option><option ${p.metal === "Prata" ? "selected" : ""}>Prata</option></select></div>
+      <div><label>Tipo</label><select id="eTipo">${TIPOS.map(t => `<option ${p.tipo === t ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+    </div>
+    <div class="row">
+      <div><label>Tamanho (opcional)</label><input id="eTam" value="${esc(p.tam || "")}" placeholder="Ex.: Aro 17 ou 40/45 cm"></div>
+      <div><label>Situação</label><select id="eStatus">${Object.entries(NOME_ST).map(([k, v]) => `<option value="${k}" ${p.status === k ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+    </div>
+    <label>Descrição</label><textarea id="eDesc" placeholder="Como é a peça, pedras, detalhes.">${esc(p.desc)}</textarea>
+    <label>Fotos</label>
+    <div class="fotos" id="eFotos">
+      ${p.fotos.map((f, k) => `<div class="ft">${imgTag(f)}<button class="x" data-rm="${k}" aria-label="Tirar foto">×</button>${k ? `<button class="esq" data-esq="${k}" aria-label="Mover para a esquerda">◀</button>` : '<span class="capa">capa</span>'}</div>`).join("")}
+      <label class="add-foto" style="margin:0;cursor:pointer">+ Fotos<input type="file" accept="image/*" multiple hidden id="eArq"></label>
+    </div>
+    <p class="dica">A primeira foto é a capa. Use ◀ para mudar a ordem. As fotos são reduzidas automaticamente.</p>
+    <div class="fim">
+      <button class="btn pri" id="eOk">${idx === null ? "Adicionar peça" : "Guardar alterações"}</button>
+      <button class="btn" id="eCancel">Cancelar</button>
+      ${idx === null ? "" : '<button class="btn perigo" id="eDel">Excluir peça</button>'}
+    </div>
+    <div class="msg erro" id="eMsg"></div>`;
+  preencheFotos($("#editor"));
+  $("#eArq").onchange = adicionaFotos;
+  $("#eOk").onclick = guardar;
+  $("#eCancel").onclick = () => $("#fundoEditor").classList.remove("on");
+  if ($("#eDel")) $("#eDel").onclick = () => {
+    if (!confirm(`Excluir "${atual.nome}" do catálogo? Se a peça só acabou, prefira marcar como Esgotada.`)) return;
+    dados.pecas[idx].fotos.filter(f => f.startsWith("fs:")).forEach(f => apaga("fotos/" + f.slice(3)));
+    dados.pecas.splice(idx, 1); marcaSujo(); renderLista(); $("#fundoEditor").classList.remove("on"); aviso("Peça excluída. Toque em Publicar no catálogo.");
+  };
+}
+function lerCampos() {
+  atual.nome = $("#eNome").value.trim(); atual.code = $("#eCode").value.trim();
+  atual.valor = parseFloat($("#eValor").value.replace(/\./g, "").replace(",", ".")) || "";
+  atual.metal = $("#eMetal").value; atual.tipo = $("#eTipo").value; atual.tam = $("#eTam").value.trim() || null;
+  atual.status = $("#eStatus").value; atual.desc = $("#eDesc").value.trim();
+}
+$("#editor").addEventListener("click", e => {
+  const rm = e.target.closest("[data-rm]"), es = e.target.closest("[data-esq]");
+  if (!rm && !es) return; lerCampos();
+  if (rm) atual.fotos.splice(+rm.dataset.rm, 1);
+  if (es) { const k = +es.dataset.esq; [atual.fotos[k - 1], atual.fotos[k]] = [atual.fotos[k], atual.fotos[k - 1]]; }
+  desenhaEditor();
+});
+function reduz(arq) {
+  return new Promise((ok, erro) => {
+    const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => {
+      const M = 1000, s = Math.min(1, M / Math.max(im.width, im.height));
+      const c = document.createElement("canvas"); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      let q = .82, d = c.toDataURL("image/jpeg", q); while (d.length > 700000 && q > .4) { q -= .1; d = c.toDataURL("image/jpeg", q); }
+      ok(d); }; im.onerror = erro; im.src = r.result; };
+    r.onerror = erro; r.readAsDataURL(arq);
+  });
+}
+async function adicionaFotos(e) {
+  lerCampos(); const arqs = [...e.target.files]; if (!arqs.length) return;
+  aviso("Enviando " + arqs.length + (arqs.length > 1 ? " fotos…" : " foto…"));
+  for (const a of arqs) {
+    try {
+      const d = await reduz(a); const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      await grava("fotos/" + id, { data: d }); cacheFoto["fs:" + id] = d; atual.fotos.push("fs:" + id);
+    } catch (err) { aviso("Uma foto não subiu. Tente de novo."); }
+  }
+  desenhaEditor(); aviso("Fotos adicionadas.");
+}
+function guardar() {
+  lerCampos(); const m = $("#eMsg");
+  if (!atual.nome || !atual.code || !atual.valor) { m.textContent = "Preencha nome, código e valor."; return; }
+  if (!atual.fotos.length) { m.textContent = "Adicione pelo menos uma foto."; return; }
+  if (dados.pecas.some((p, i) => i !== idx && p.code.toLowerCase() === atual.code.toLowerCase())) { m.textContent = "Já existe uma peça com esse código."; return; }
+  if (!atual.id) atual.id = atual.code.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Date.now().toString(36).slice(-4);
+  if (idx === null) dados.pecas.unshift(atual); else dados.pecas[idx] = atual;
+  marcaSujo(); renderLista(); $("#fundoEditor").classList.remove("on"); aviso("Pronto! Toque em Publicar no catálogo quando terminar.");
+}
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+$("#bNova").onclick = () => editar(null);
+
+// ---------- conta ----------
+$("#bConta").onclick = () => { $("#contaEmail").textContent = "Conectada como " + sessao.email; $("#whats").value = (dados.whatsapp || "").replace(/^55/, ""); $("#novaSenha").value = ""; $("#msgConta").textContent = ""; $("#fundoConta").classList.add("on"); };
+$("#bFecharConta").onclick = () => $("#fundoConta").classList.remove("on");
+$("#bSair").onclick = () => { if (!sujo || confirm("Há mudanças não publicadas. Sair mesmo assim?")) sair(); };
+$("#bSalvarConta").onclick = async () => {
+  const m = $("#msgConta"); m.className = "msg";
+  const w = $("#whats").value.replace(/\D/g, "");
+  if (w && w.length >= 10) { const nw = "55" + w; if (nw !== dados.whatsapp) { dados.whatsapp = nw; marcaSujo(); } }
+  const s = $("#novaSenha").value;
+  if (s) {
+    if (s.length < 6) { m.className = "msg erro"; m.textContent = "A senha precisa ter pelo menos 6 caracteres."; return; }
+    try { const j = await post(ID + "update?key=" + FB.chave, { idToken: await token(), password: s, returnSecureToken: true });
+      sessao.idToken = j.idToken; sessao.refresh = j.refreshToken; sessao.expira = Date.now() + j.expiresIn * 1000; lsSet("aura-painel", JSON.stringify(sessao)); }
+    catch (err) { m.className = "msg erro"; m.textContent = err.message.includes("CREDENTIAL_TOO_OLD") ? "Por segurança, saia e entre de novo antes de trocar a senha." : traduz(err.message); return; }
+  }
+  m.className = "msg ok"; m.textContent = s ? "Senha trocada." + (sujo ? " Publique para o novo WhatsApp valer." : "") : (sujo ? "Toque em Publicar no catálogo para valer." : "Nada mudou.");
+};
+
+async function abrirApp() { $("#login").hidden = true; $("#app").hidden = false; await carregar(); renderLista(); }
+(() => { try { sessao = JSON.parse(lsGet("aura-painel")); } catch (e) {} if (sessao && sessao.refresh) abrirApp(); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura Semijoias</title>
+<meta name="description" content="Catálogo Aura Semijoias, revendedora oficial Munrá Semijoias. Banho de ouro 18k e prata, antialérgicas, 6 meses de garantia e envio para todo o Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF7F1; --card:#FFFFFF; --ink:#2B2420; --soft:#7A6E64; --line:#EADFD0;
+  --gold:#A9834B; --gold2:#C9A66B; --cream:#F3EAD9; --prata:#8E949B; --wa:#1FAF5A;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.logo b{font-family:var(--serif);font-weight:600;font-size:28px;letter-spacing:.18em;color:var(--gold)}
+.logo span{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);margin-top:3px}
+.bag-btn{position:relative;display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px}
+.bag-btn svg{width:18px;height:18px}
+.bag-count{min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+
+/* abertura */
+.hero{padding-top:44px;padding-bottom:26px;text-align:center}
+.hero small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,7vw,56px);line-height:1.08;margin:12px auto 12px;max-width:760px}
+.hero h1 i{color:var(--gold)}
+.hero p{color:var(--soft);max-width:560px;margin:0 auto;font-size:16px}
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.selo{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.selo svg{width:15px;height:15px;color:var(--gold)}
+
+/* filtros */
+.filtros{position:sticky;top:64px;z-index:15;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.linha{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.linha::-webkit-scrollbar{display:none}
+.linha+.linha{margin-top:8px}
+.chip{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;transition:.2s}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.busca{flex:1 1 180px;min-width:160px;display:flex;align-items:center;gap:8px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.busca input{border:0;outline:0;background:none;font:inherit;font-size:14px;padding:9px 0;width:100%;color:var(--ink)}
+.busca svg{width:16px;height:16px;color:var(--soft);flex:none}
+select.chip{appearance:none;padding-right:16px;color:var(--ink)}
+.conta{font-size:13px;color:var(--soft);padding:16px 0 4px}
+
+/* grade */
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:8px 0 40px}
+@media(min-width:720px){.grade{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:1040px){.grade{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(70,50,20,.35)}
+.foto{position:relative;aspect-ratio:1;background:#fff;overflow:hidden;cursor:pointer}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.foto img+img{opacity:0}
+@media(hover:hover){.card:hover .foto img+img{opacity:1}}
+.tag{position:absolute;top:10px;left:10px;z-index:2;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--line)}
+.tag.Ouro{color:var(--gold)} .tag.Prata{color:var(--prata)}
+.info{padding:12px 12px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.info h3{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.15;cursor:pointer}
+.cod{font-size:11px;letter-spacing:.08em;color:var(--soft)}
+.preco{font-size:17px;font-weight:500;margin-top:6px}
+.acoes{display:flex;gap:6px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;font-size:13px;font-weight:400;padding:10px 12px;text-decoration:none;transition:.2s;white-space:nowrap}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-wa{background:var(--wa);color:#fff;flex:1}
+.btn-wa:hover{filter:brightness(1.07)}
+.btn-add{border:1px solid var(--line);background:var(--bg);width:40px;padding:0}
+.btn-add.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.vazio{text-align:center;color:var(--soft);padding:50px 0;display:none}
+
+/* blocos informativos */
+.blocos{display:grid;gap:14px;padding:10px 0 50px}
+@media(min-width:820px){.blocos{grid-template-columns:repeat(3,1fr)}}
+.bloco{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.bloco h2{font-family:var(--serif);font-weight:600;font-size:24px;margin-bottom:10px}
+.bloco p,.bloco li{font-size:14.5px;color:#4d433b}
+.bloco ul{list-style:none;display:grid;gap:8px}
+.bloco li{padding-left:16px;position:relative}
+.bloco li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold2)}
+.titulo-sec{text-align:center;padding:20px 0 18px}
+.titulo-sec small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.titulo-sec h2{font-family:var(--serif);font-weight:500;font-size:34px}
+
+footer{background:var(--ink);color:#e9e0d3;padding:40px 0 100px;text-align:center}
+footer .logo b{color:var(--gold2)} footer .logo span{color:#bfb3a4}
+footer p{font-size:14px;color:#bfb3a4;margin-top:14px}
+footer .btn{margin-top:18px;padding:12px 22px;font-size:15px}
+
+/* botão fixo */
+.wa-fixo{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.wa-fixo svg{width:30px;height:30px}
+
+/* janela da peça */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(30,22,16,.55);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+@media(min-width:820px){.modal{align-items:center;padding:24px}}
+.caixa{background:var(--card);width:100%;max-width:980px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;position:relative;display:grid}
+@media(min-width:820px){.caixa{grid-template-columns:1.1fr 1fr;border-radius:20px}}
+.fechar{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--line);display:grid;place-items:center}
+.fechar svg{width:18px;height:18px}
+.galeria{background:#fff}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho img{flex:none;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:center}
+.miniaturas{display:flex;gap:8px;padding:10px;justify-content:center}
+.miniaturas button{width:56px;height:56px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.6}
+.miniaturas button.on{border-color:var(--gold);opacity:1}
+.miniaturas img{width:100%;height:100%;object-fit:cover}
+.detalhe{padding:22px 20px 26px;display:flex;flex-direction:column;gap:10px}
+.detalhe h2{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.05}
+.detalhe .preco{font-size:24px;margin:0}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:4px 0}
+.ficha dt{color:var(--soft)}
+.detalhe .desc{font-size:15px;color:#4d433b}
+.nota{font-size:13px;color:var(--soft);background:var(--bg);border-radius:12px;padding:12px 14px}
+.detalhe .acoes{margin-top:6px}
+.detalhe .btn{padding:13px 16px;font-size:15px}
+.detalhe .btn-add{width:auto;padding:0 16px}
+
+/* sacola */
+.sacola{position:fixed;inset:0;z-index:60;display:none;background:rgba(30,22,16,.55);justify-content:flex-end}
+.sacola.on{display:flex}
+.painel{background:var(--card);width:100%;max-width:420px;height:100%;display:flex;flex-direction:column}
+.painel header{position:static;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:none}
+.painel h2{font-family:var(--serif);font-weight:600;font-size:26px}
+.lista{flex:1;overflow:auto;padding:4px 18px}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.item div{flex:1;font-size:14px}
+.item b{font-family:var(--serif);font-size:17px;font-weight:600;display:block;line-height:1.1}
+.item button{font-size:12px;color:var(--soft);text-decoration:underline}
+.rodape{padding:16px 18px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.total{display:flex;justify-content:space-between;font-size:17px}
+.total b{font-weight:500}
+.rodape small{color:var(--soft);font-size:12.5px}
+.rodape .btn{padding:14px;font-size:15px}
+.sacola-vazia{color:var(--soft);text-align:center;padding:40px 0;font-size:14px}
+.card.esgotada .foto img{filter:grayscale(.7);opacity:.75}
+.selo-esg{position:absolute;top:10px;right:10px;z-index:2;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--ink);color:#fff}
+.btn-esg{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:normal;text-align:center;line-height:1.2}
+.esg-txt{font-size:14px;color:var(--soft);font-weight:400}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#"><b>AURA</b><span>Semijoias</span></a>
+    <button class="bag-btn" id="abrirSacola" aria-label="Abrir sacola">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      Sacola <span class="bag-count" id="qtd">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <small>Revendedora oficial Munrá Semijoias</small>
+  <h1>Brilho pra todo dia, <i>com garantia</i>.</h1>
+  <p>Colares, pulseiras, argolas, brincos e anéis banhados a ouro 18k e a prata. Escolha a sua peça e fale direto comigo pelo WhatsApp.</p>
+  <div class="selos">
+    <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Banho de ouro 18k</span>
+    <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Antialérgicas</span>
+    <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>6 meses de garantia</span>
+    <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Envio para todo o Brasil</span>
+  </div>
+</section>
+
+<div class="filtros">
+  <div class="wrap">
+    <div class="linha" id="fMetal">
+      <button class="chip on" data-v="">Todas</button>
+      <button class="chip" data-v="Ouro">Ouro</button>
+      <button class="chip" data-v="Prata">Prata</button>
+      <span style="width:6px;flex:none"></span>
+      <button class="chip on" data-t="">Tudo</button>
+      <button class="chip" data-t="Argolas">Argolas</button>
+      <button class="chip" data-t="Brincos">Brincos</button>
+      <button class="chip" data-t="Anéis">Anéis</button>
+      <button class="chip" data-t="Colares">Colares</button>
+      <button class="chip" data-t="Pulseiras">Pulseiras</button>
+      <button class="chip" data-t="Tornozeleiras">Tornozeleiras</button>
+    </div>
+    <div class="linha">
+      <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="busca" type="search" placeholder="Buscar peça ou código"></label>
+      <select class="chip" id="ordem" aria-label="Ordenar">
+        <option value="">Destaques</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="conta" id="conta"></div>
+  <div class="grade" id="grade"></div>
+  <div class="vazio" id="vazio">Nenhuma peça encontrada. Tente outra busca.</div>
+
+  <div class="titulo-sec" id="sobre"><small>Por que comprar aqui</small><h2>Qualidade Munrá</h2></div>
+  <div class="blocos">
+    <div class="bloco">
+      <h2>Banho de ouro 18k</h2>
+      <p>As peças douradas são banhadas a ouro 18k e são antialérgicas: no lugar do níquel, o selador usado é o paládio.</p>
+      <ul style="margin-top:12px">
+        <li>Brincos: 5 milésimos de ouro.</li>
+        <li>Anéis, correntes, pingentes e pulseiras: 10 milésimos.</li>
+        <li>Alianças: 15 milésimos.</li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h2>Banho de prata</h2>
+      <p>As peças prateadas recebem banho de prata pura e, por cima, uma camada de verniz cataforético, que protege o banho por igual em toda a peça.</p>
+    </div>
+    <div class="bloco">
+      <h2>Garantia e envio</h2>
+      <ul>
+        <li>Todas as peças têm 6 meses de garantia.</li>
+        <li>Enviamos para todo o Brasil.</li>
+        <li>Revendedora oficial da Munrá Semijoias, marca fundada em 2011 em Leme, SP, com mais de 18 anos no mercado de semijoias.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" style="align-items:center"><b>AURA</b><span>Semijoias</span></span>
+    <p>Revendedora oficial Munrá Semijoias · Envio para todo o Brasil</p>
+    <a class="btn btn-wa" id="waRodape" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6c-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+      Falar no WhatsApp
+    </a>
+    <p style="font-size:12px;margin-top:22px">(37) 99992-4000</p>
+  </div>
+</footer>
+
+<a class="wa-fixo" id="waFixo" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6c-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+</a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="caixa">
+    <button class="fechar" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="galeria"><div class="trilho" id="trilho"></div><div class="miniaturas" id="minis"></div></div>
+    <div class="detalhe" id="detalhe"></div>
+  </div>
+</div>
+
+<div class="sacola" id="sacola">
+  <div class="painel">
+    <header><h2>Sua sacola</h2><button class="fechar" style="position:static" data-fecharsacola aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="lista" id="lista"></div>
+    <div class="rodape">
+      <div class="total"><span>Total das peças</span><b id="total">R$ 0,00</b></div>
+      <small>O frete é combinado pelo WhatsApp. Enviamos para todo o Brasil.</small>
+      <a class="btn btn-wa" id="enviarPedido" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6c-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+        Enviar pedido no WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="dados.js"></script>
+<script>
+// Catálogo Aura Semijoias: lê as peças do Firebase (editadas no painel); se falhar, usa a lista que vem junto.
+const FB = { projeto: "aura-semijoias-9824f", chave: "AIzaSyCa9S_EdcP9C923DUEVUUDfIo2z0XXPyYY" };
+const DOC = id => `https://firestore.googleapis.com/v1/projects/${FB.projeto}/databases/(default)/documents/${id}?key=${FB.chave}`;
+let PECAS = (window.PECAS_INICIAIS || []).filter(p => p.status !== "oculto");
+let FONE = "5537999924000";
+const wa = t => "https://wa.me/" + FONE + "?text=" + encodeURIComponent(t);
+const brl = v => "R$ " + Number(v).toFixed(2).replace(".", ",");
+const $ = s => document.querySelector(s);
+const ICON_WA = $("#waFixo").innerHTML;
+const ICON_ADD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+const msgPeca = p => `Olá! Tenho interesse na peça ${p.nome} (código ${p.code}), de ${brl(p.valor)}. Ainda está disponível?`;
+const esg = p => p.status === "esgotado";
+
+// fotos enviadas pelo painel ficam no banco como "fs:<id>"; as outras são arquivos do site
+const cacheFoto = {};
+const PIXEL = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+function src(f) { return f && f.startsWith("fs:") ? (cacheFoto[f] || PIXEL) : f; }
+async function carregaFotos() {
+  const faltam = [...new Set(PECAS.flatMap(p => p.fotos).filter(f => f && f.startsWith("fs:") && !cacheFoto[f]))];
+  await Promise.all(faltam.map(async f => {
+    try { const r = await fetch(DOC("fotos/" + f.slice(3))); const j = await r.json(); cacheFoto[f] = j.fields.data.stringValue; } catch (e) {}
+  }));
+  document.querySelectorAll("img[data-f]").forEach(i => { if (cacheFoto[i.dataset.f]) i.src = cacheFoto[i.dataset.f]; });
+}
+const img = (f, alt, extra = "") => `<img src="${src(f)}" ${f && f.startsWith("fs:") ? `data-f="${f}"` : ""} alt="${alt}" ${extra}>`;
+
+function ligaWhats() { $("#waFixo").href = $("#waRodape").href = wa("Olá! Vi o catálogo da Aura Semijoias e quero tirar uma dúvida."); }
+ligaWhats();
+
+let sacola = [];
+try { sacola = JSON.parse(localStorage.getItem("aura-sacola") || "[]"); } catch (e) {}
+const salvar = () => { try { localStorage.setItem("aura-sacola", JSON.stringify(sacola)); } catch (e) {} };
+const limpaSacola = () => { sacola = sacola.filter(id => PECAS.some(p => p.id === id && !esg(p))); salvar(); };
+
+let fMetal = "", fTipo = "", busca = "", ordem = "";
+
+function render() {
+  const q = busca.trim().toLowerCase();
+  let lista = PECAS.filter(p => (!fMetal || p.metal === fMetal) && (!fTipo || p.tipo === fTipo) &&
+    (!q || (p.nome + " " + p.code + " " + p.desc).toLowerCase().includes(q)));
+  if (ordem === "menor") lista = [...lista].sort((a, b) => a.valor - b.valor);
+  if (ordem === "maior") lista = [...lista].sort((a, b) => b.valor - a.valor);
+  lista = [...lista].sort((a, b) => esg(a) - esg(b));
+  $("#conta").textContent = lista.length + (lista.length === 1 ? " peça" : " peças");
+  $("#vazio").style.display = lista.length ? "none" : "block";
+  $("#grade").innerHTML = lista.map(p => `
+    <article class="card${esg(p) ? " esgotada" : ""}">
+      <div class="foto" data-abrir="${p.id}">
+        <span class="tag ${p.metal}">${p.metal}</span>
+        ${esg(p) ? '<span class="selo-esg">Esgotada</span>' : ""}
+        ${img(p.fotos[0], p.nome, 'loading="lazy"')}
+        ${p.fotos[1] ? img(p.fotos[1], "", 'loading="lazy"') : ""}
+      </div>
+      <div class="info">
+        <h3 data-abrir="${p.id}">${p.nome}</h3>
+        <span class="cod">Cód. ${p.code}${p.tam ? " · " + p.tam : ""}</span>
+        <span class="preco">${brl(p.valor)}</span>
+        <div class="acoes">
+          ${esg(p)
+            ? `<a class="btn btn-esg" href="${wa(`Olá! A peça ${p.nome} (código ${p.code}) vai voltar? Quero ser avisada.`)}" target="_blank" rel="noopener">Avise-me quando voltar</a>`
+            : `<a class="btn btn-wa" href="${wa(msgPeca(p))}" target="_blank" rel="noopener">${ICON_WA}Quero essa</a>
+               <button class="btn btn-add ${sacola.includes(p.id) ? "on" : ""}" data-add="${p.id}" aria-label="Adicionar à sacola">${ICON_ADD}</button>`}
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+function abrir(id) {
+  const p = PECAS.find(x => x.id === id); if (!p) return;
+  $("#trilho").innerHTML = p.fotos.map(f => img(f, p.nome)).join("");
+  $("#minis").innerHTML = p.fotos.map((f, i) => `<button class="${i ? "" : "on"}" data-i="${i}">${img(f, "")}</button>`).join("");
+  const banho = p.metal === "Ouro"
+    ? `Banho de ouro 18k, antialérgico (selado com paládio, sem níquel), com ${(p.tipo === "Brincos" || p.tipo === "Argolas") ? "5" : "10"} milésimos de ouro.`
+    : "Banho de prata pura com verniz cataforético, que protege a peça por igual.";
+  $("#detalhe").innerHTML = `
+    <span class="tag ${p.metal}" style="position:static;align-self:flex-start">${p.metal}</span>
+    <h2>${p.nome}</h2>
+    <span class="preco">${brl(p.valor)}${esg(p) ? ' <small class="esg-txt">· Esgotada</small>' : ""}</span>
+    <p class="desc">${p.desc}</p>
+    <dl class="ficha">
+      <dt>Código</dt><dd>${p.code}</dd>
+      <dt>Material</dt><dd>${p.metal === "Ouro" ? "Banhado a ouro 18k" : "Banhado a prata"}</dd>
+      ${p.tam ? `<dt>Tamanho</dt><dd>${p.tam}</dd>` : ""}
+      <dt>Garantia</dt><dd>6 meses</dd>
+      <dt>Envio</dt><dd>Para todo o Brasil</dd>
+    </dl>
+    <p class="nota">${banho}</p>
+    <div class="acoes">
+      ${esg(p)
+        ? `<a class="btn btn-esg" href="${wa(`Olá! A peça ${p.nome} (código ${p.code}) vai voltar? Quero ser avisada.`)}" target="_blank" rel="noopener">Avise-me quando voltar</a>`
+        : `<a class="btn btn-wa" href="${wa(msgPeca(p))}" target="_blank" rel="noopener">${ICON_WA}Comprar pelo WhatsApp</a>
+           <button class="btn btn-add ${sacola.includes(p.id) ? "on" : ""}" data-add="${p.id}">${ICON_ADD}${sacola.includes(p.id) ? "Na sacola" : "Sacola"}</button>`}
+    </div>`;
+  $("#modal").classList.add("on"); document.body.style.overflow = "hidden";
+  $("#trilho").scrollLeft = 0;
+}
+function fechar() { $("#modal").classList.remove("on"); document.body.style.overflow = ""; }
+
+function alternar(id) {
+  sacola = sacola.includes(id) ? sacola.filter(x => x !== id) : [...sacola, id];
+  salvar(); atualizarSacola(); render();
+  if ($("#modal").classList.contains("on")) {
+    const b = $("#detalhe [data-add]");
+    if (b) { const on = sacola.includes(id); b.classList.toggle("on", on); b.innerHTML = ICON_ADD + (on ? "Na sacola" : "Sacola"); }
+  }
+}
+function atualizarSacola() {
+  const itens = sacola.map(id => PECAS.find(p => p.id === id)).filter(Boolean);
+  $("#qtd").textContent = itens.length;
+  const tot = itens.reduce((s, p) => s + Number(p.valor), 0);
+  $("#total").textContent = brl(tot);
+  $("#lista").innerHTML = itens.length ? itens.map(p => `
+    <div class="item">${img(p.fotos[0], "")}<div><b>${p.nome}</b>Cód. ${p.code} · ${brl(p.valor)}</div><button data-add="${p.id}">Tirar</button></div>`).join("")
+    : '<p class="sacola-vazia">Sua sacola está vazia. Toque no ícone da sacola nas peças que você gostar.</p>';
+  const txt = "Olá! Quero fazer um pedido pelo catálogo da Aura Semijoias:\n" +
+    itens.map(p => `• ${p.nome} (código ${p.code}): ${brl(p.valor)}`).join("\n") +
+    `\nTotal das peças: ${brl(tot)}.\nPode me passar o valor do frete?`;
+  const b = $("#enviarPedido");
+  b.href = itens.length ? wa(txt) : "#";
+  b.style.opacity = itens.length ? 1 : .5; b.style.pointerEvents = itens.length ? "" : "none";
+}
+
+document.addEventListener("click", e => {
+  const ab = e.target.closest("[data-abrir]"); if (ab) return abrir(ab.dataset.abrir);
+  const ad = e.target.closest("[data-add]"); if (ad) return alternar(ad.dataset.add);
+  if (e.target.closest("[data-fechar]") || e.target === $("#modal")) return fechar();
+  if (e.target.closest("[data-fecharsacola]") || e.target === $("#sacola")) return $("#sacola").classList.remove("on");
+  const mi = e.target.closest("#minis button");
+  if (mi) { const t = $("#trilho"); t.scrollTo({ left: t.clientWidth * +mi.dataset.i, behavior: "smooth" }); }
+  const m = e.target.closest("#fMetal .chip");
+  if (m) {
+    if ("v" in m.dataset) { fMetal = m.dataset.v; document.querySelectorAll("#fMetal [data-v]").forEach(c => c.classList.toggle("on", c === m)); }
+    else { fTipo = m.dataset.t; document.querySelectorAll("#fMetal [data-t]").forEach(c => c.classList.toggle("on", c === m)); }
+    render(); carregaFotos();
+  }
+});
+$("#trilho").addEventListener("scroll", () => {
+  const t = $("#trilho"), i = Math.round(t.scrollLeft / t.clientWidth);
+  document.querySelectorAll("#minis button").forEach((b, k) => b.classList.toggle("on", k === i));
+});
+$("#abrirSacola").onclick = () => $("#sacola").classList.add("on");
+$("#busca").oninput = e => { busca = e.target.value; render(); carregaFotos(); };
+$("#ordem").onchange = e => { ordem = e.target.value; render(); carregaFotos(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") { fechar(); $("#sacola").classList.remove("on"); } });
+
+limpaSacola(); render(); atualizarSacola();
+
+// versão mais recente, editada no painel
+(async () => {
+  try {
+    const r = await fetch(DOC("catalogo/pecas"), { cache: "no-store" });
+    if (!r.ok) return;
+    const j = JSON.parse((await r.json()).fields.json.stringValue);
+    if (j.whatsapp) { FONE = j.whatsapp; ligaWhats(); }
+    if (Array.isArray(j.pecas) && j.pecas.length) {
+      PECAS = j.pecas.filter(p => p.status !== "oculto");
+      limpaSacola(); render(); atualizarSacola(); carregaFotos();
+    }
+  } catch (e) {}
+})();
+
+</script>
+</body>
+</html>
